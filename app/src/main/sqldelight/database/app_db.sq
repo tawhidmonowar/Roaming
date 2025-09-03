@@ -1,0 +1,18 @@
+CREATE TABLE app_db (
+    id INTEGER NOT NULL PRIMARY KEY,
+    firstName TEXT NOT NULL,
+    lastName TEXT NOT NULL
+);
+
+getPersonByID:
+SELECT * FROM app_db WHERE id = :id;
+
+getAllPersons:
+SELECT * FROM app_db;
+
+insertPerson:
+INSERT OR REPLACE INTO app_db
+VALUES (?, ?, ?);
+
+deletePersonById:
+DELETE FROM app_db WHERE id = :id;
